@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Interaktiver Kalender bis 2030</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; }
+  select { margin: 5px; padding: 5px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+  th, td { border: 1px solid #555; padding: 8px; text-align: center; }
+  th { background-color: #f2f2f2; }
+  td { height: 50px; }
+</style>
+</head>
+<body>
+
+<h2>Interaktiver Kalender (bis 2030)</h2>
+
+<label for="jahr">Jahr:</label>
+<select id="jahr"></select>
+
+<label for="monat">Monat:</label>
+<select id="monat">
+  <option value="0">Januar</option>
+  <option value="1">Februar</option>
+  <option value="2">März</option>
+  <option value="3">April</option>
+  <option value="4">Mai</option>
+  <option value="5">Juni</option>
+  <option value="6">Juli</option>
+  <option value="7">August</option>
+  <option value="8">September</option>
+  <option value="9">Oktober</option>
+  <option value="10">November</option>
+  <option value="11">Dezember</option>
+</select>
+
+<table id="kalender">
+  <thead>
+    <tr>
+      <th>So</th><th>Mo</th><th>Di</th><th>Mi</th><th>Do</th><th>Fr</th><th>Sa</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+const jahrSelect = document.getElementById("jahr");
+const monatSelect = document.getElementById("monat");
+const kalenderBody = document.querySelector("#kalender tbody");
+
+// Jahre bis 2030 hinzufügen
+for(let y = 2023; y <= 2030; y++){
+  const opt = document.createElement("option");
+  opt.value = y;
+  opt.text = y;
+  jahrSelect.appendChild(opt);
+}
+jahrSelect.value = new Date().getFullYear();
+monatSelect.value = new Date().getMonth();
+
+function zeigeKalender(jahr, monat){
+  kalenderBody.innerHTML = "";
+  const ersterTag = new Date(jahr, monat, 1).getDay();
+  const tageImMonat = new Date(jahr, monat + 1, 0).getDate();
+  let zeile = document.createElement("tr");
+  // leere Zellen bis zum ersten Tag
+  for(let i=0;i<ersterTag;i++){
+    zeile.appendChild(document.createElement("td"));
+  }
+  for(let tag=1; tag<=tageImMonat; tag++){
+    const zelle = document.createElement("td");
+    zelle.textContent = tag;
+    zeile.appendChild(zelle);
+    if((ersterTag + tag) % 7 === 0){
+      kalenderBody.appendChild(zeile);
+      zeile = document.createElement("tr");
+    }
+  }
+  kalenderBody.appendChild(zeile);
+}
+
+// Initialer Kalender
+zeigeKalender(jahrSelect.value, monatSelect.value);
+
+// Eventlistener
+jahrSelect.addEventListener("change", () => zeigeKalender(jahrSelect.value, monatSelect.value));
+monatSelect.addEventListener("change", () => zeigeKalender(jahrSelect.value, monatSelect.value));
+</script>
+
+</body>
+</html>
